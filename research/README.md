@@ -15,20 +15,20 @@
 
 ## 版本选择
 
-研究副本存放在本机 `/workspace/orca-sources/`，由 GitHub 的源码归档解包。已核对归档中记录的提交号。归档含对应版本的源文件，历史记录从 GitHub 另查。下表路径均相对于该目录。
+研究副本存放在仓库内 `references/`（已加入 `.gitignore`，不进版本库）。Orca 源码于 2026-12-27 换机后从 `v1.4.323` 标签的源码归档解包到 `references/orca/`，已核对标签解引用的提交号与下表一致。归档含对应版本的源文件，历史记录从 GitHub 另查。下表本地路径相对仓库根目录；换机后尚未重建的资料标注「待重建」。
 
 | 资料 | 使用版本和精确来源 | 本地路径 |
 | --- | --- | --- |
-| Orca | [v1.4.323 发行说明](https://github.com/stablyai/orca/releases/tag/v1.4.323)，[`d0ea8932dcc60124d16507afa9c7b3b31a541d27`](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/package.json#L3) | `orca-1.4.323/` |
-| Cursor 官方 pstack | [plugin.json 0.15.51](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/plugin.json)，`3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` | `cursor/pstack/` |
-| Addy Osmani agent-skills | [发布版 0.6.21](https://github.com/addyosmani/agent-skills/releases/tag/0.6.21)，[`702dac3bb2282d8c88c003acb15070e21331cd08`](https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08) | `addyosmani/` |
-| Matt Pocock skills | [最新发布 v1.3.2](https://github.com/mattpocock/skills/releases/tag/v1.3.2)，实际读取更新的默认分支[`688f28b1fffc493a91d0d92f4a41ec1a8a853194`](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/package.json)，清单仍为 1.3.2 | `mattpocock/` |
-| 阿里云 AI Agent Handbook | [V1.0.0 发布页](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0)，正文和问题库取更新的[`d7ba32eaa08dd084920e7c14bc7b1394a6288b18`](https://github.com/aliyun/ai-agent-handbook/blob/d7ba32eaa08dd084920e7c14bc7b1394a6288b18/README.md) | `aliyun/` |
-| Poteto 文章 | [中文译站索引](https://pstack.ganhai.cloud/from-poteto/)，页面标注更新于 2026-11-19，按抓取日和下表摘要标识 | `poteto.html` 与四份译文 |
+| Orca | [v1.4.323 发行说明](https://github.com/stablyai/orca/releases/tag/v1.4.323)，[`d0ea8932dcc60124d16507afa9c7b3b31a541d27`](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/package.json#L3) | `references/orca/` |
+| Cursor 官方 pstack | [plugin.json 0.15.51](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/plugin.json)，`3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` | `~/.agents/skills/pstack/`（用户级） |
+| Addy Osmani agent-skills | [发布版 0.6.21](https://github.com/addyosmani/agent-skills/releases/tag/0.6.21)，[`702dac3bb2282d8c88c003acb15070e21331cd08`](https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08) | 待重建 |
+| Matt Pocock skills | [最新发布 v1.3.2](https://github.com/mattpocock/skills/releases/tag/v1.3.2)，实际读取更新的默认分支[`688f28b1fffc493a91d0d92f4a41ec1a8a853194`](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/package.json)，清单仍为 1.3.2 | 待重建 |
+| 阿里云 AI Agent Handbook | [V1.0.0 发布页](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0)，正文和问题库取更新的[`d7ba32eaa08dd084920e7c14bc7b1394a6288b18`](https://github.com/aliyun/ai-agent-handbook/blob/d7ba32eaa08dd084920e7c14bc7b1394a6288b18/README.md) | 待重建 |
+| Poteto 文章 | [中文译站索引](https://pstack.ganhai.cloud/from-poteto/)，页面标注更新于 2026-11-19，按抓取日和下表摘要标识 | 待重建（原 `poteto.html` 与四份译文） |
 
 ### 为什么把 Orca 基线从 1.4.214 移到 1.4.323
 
-GitHub 于 2026-12-25 17:04 UTC 发布 v1.4.323。核对时[默认分支快照](https://github.com/stablyai/orca/blob/a12febc7eda97804a1a78e12d59ca20a11a8bead/package.json#L3)的版本字段仍为 1.4.214。[发布提交](https://github.com/stablyai/orca/commit/d0ea8932dcc60124d16507afa9c7b3b31a541d27)包含版本号更新。读者安装的稳定版以发布标签为准。初次调查的 [545d30c](https://github.com/stablyai/orca/tree/545d30c78e5de638824659b06fb91e78c319e415) 留在 `stablyai/` 供比对。
+GitHub 于 2026-12-25 17:04 UTC 发布 v1.4.323。核对时[默认分支快照](https://github.com/stablyai/orca/blob/a12febc7eda97804a1a78e12d59ca20a11a8bead/package.json#L3)的版本字段仍为 1.4.214。[发布提交](https://github.com/stablyai/orca/commit/d0ea8932dcc60124d16507afa9c7b3b31a541d27)包含版本号更新。读者安装的稳定版以发布标签为准。初次调查的 [545d30c](https://github.com/stablyai/orca/tree/545d30c78e5de638824659b06fb91e78c319e415) 快照未随换机迁移，需要比对时按该提交重新取得并放入 `references/`。
 
 两次快照中，编排文档、协调循环和 Worker CLI 参数规格相同，启动处理、Run 身份检查和设置组件存在差异。正文已切到发布版链接。后续每次编写前先核对最新正式发布，若升级则重新检查源码锚点和相关实验，保留旧记录的测试版本。
 
@@ -46,7 +46,9 @@ GitHub 于 2026-12-25 17:04 UTC 发布 v1.4.323。核对时[默认分支快照](
 
 ## 技能安装和使用
 
-安装范围为手册项目的 `.agents/skills/`。从官方 pstack 0.15.51 拷贝了 60 个技能目录，`diff -qr` 比对一致。Codex CLI 0.172.0-alpha.2 在本仓库执行 app-server 的 `skills/list`，60 个均已发现且启用，错误列表为空。当前会话直接读取技能说明，并按说明开展调查。宿主发现文件不代表 Cursor 的专用模型、命令或钩子已在 Codex 验证。
+以下安装与发现记录来自原工作机：安装范围为手册项目的 `.agents/skills/`。从官方 pstack 0.15.51 拷贝了 60 个技能目录，`diff -qr` 比对一致。Codex CLI 0.172.0-alpha.2 在该仓库执行 app-server 的 `skills/list`，60 个均已发现且启用，错误列表为空。宿主发现文件不代表 Cursor 的专用模型、命令或钩子已在 Codex 验证。
+
+2026-12-27 换机后核验：pstack 0.15.51 安装于用户级 `~/.agents/skills/pstack/`（含 LICENSE），60 个技能目录齐全，poteto-mode、how、why、technical-writing、unslop、interrogate 逐一确认在位。项目内 `.agents/skills/` 未另行安装；Codex CLI 的技能发现未在本机重跑。当前会话直接读取技能说明，并按说明开展调查。
 
 - `poteto-mode` 的 investigation 工作流用于限定问题、选证据和记录差异。`how` 用于只读调用链调查，发布版另行核对。
 - `why` 查阅设计 PR、问题记录和合入提交。`technical-writing` 与 `unslop` 用于安排文档用途和中文审读。

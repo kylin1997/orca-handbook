@@ -8,7 +8,7 @@
 2. [执行计划](PLAN.md)记录阶段和验收条件。[全书目录](book/index.md)列出九篇 45 章和 143 个小节。
 3. [编写规范](EDITORIAL.md)记录需要使用的技能。[证据索引](research/SOURCES.md)列出固定版本的资料和待查调用链。
 
-本地仓库为 `/workspace/orca-handbook`，主分支 `main`。路径随项目移动时以 Git 根目录为准。
+本地仓库为 `/Users/kylin/Workspace/orca-handbook`，主分支 `main`，远端 `origin` 为 https://github.com/kylin1997/orca-handbook.git 。路径随项目移动时以 Git 根目录为准。
 
 ## 端到端交付课程的范围
 
@@ -25,8 +25,8 @@ Cursor 官方 pstack 仍用于本书的调研、写作与审校。[交付路线]
 | 事项 | 当前依据 | 待办 |
 | --- | --- | --- |
 | 项目立项 | 已确认研究对象、阿里云手册参照、九篇结构、四个配套板块、六个编写阶段与交付格式 | 以三篇样章检验篇幅和阅读路径 |
-| pstack | Cursor 官方 0.15.51 已安装到项目，Codex CLI 发现 60/60，已读取并使用调研与审校技能 | 换机后按版本登记重新安装 |
-| Orca 调研 | 已取得稳定版源码、对照初查快照，完成源码地图、历史取舍、差异清单和六份报告 | 研究副本在 /workspace/orca-sources，正式写作前复核最新版 |
+| pstack | Cursor 官方 0.15.51 安装于 `~/.agents/skills/pstack/`，60 技能齐全，2026-12-27 本机核验 | Codex CLI 发现记录来自原宿主，本机未重跑 |
+| Orca 调研 | 已取得稳定版源码、对照初查快照，完成源码地图、历史取舍、差异清单和六份报告；研究副本在仓库内 `references/orca/`（已忽略） | 正式写作前复核最新版；其余参考快照待重建 |
 | 实验 | 4 个上游测试文件共 26 项通过。Git 双分支练习完整集通过 13 项，另复现两个漏测反例 | 真实桌面、模型账号、远程执行、成本与上线尚未实测 |
 | 书稿 | 已完成三级提纲、[问题与实验索引](book/field-guide.md)、[术语表](book/glossary.md) | 当前仅为提纲，样章与完整教程待写 |
 
@@ -43,6 +43,10 @@ Cursor 官方 pstack 仍用于本书的调研、写作与审校。[交付路线]
 [第七篇](book/07-bots.md)将原第 31 章扩为第 29 至 36 章，含 32 节与 10 个场景。原扩展篇其他章节移至第 37 至 39 章，实践篇移至第 40 至 45 章。现有九篇 45 章、143 节、17 个问题、24 项术语。已复核编号、链接和双向索引。
 
 [专项调研](research/06-bots.md)与[实验设计](labs/bots.md)分别记录源码依据和待复现路径。Bot 相关上游测试 8 项通过，另有 1 项超时、1 项因依赖未执行，详见[验证记录](research/VERIFICATION.md)。桌面触发与真实 Worker 交接待实测。
+
+## 环境重建（2026-12-27）
+
+换机到本机后重建了调研基础。Orca v1.4.323 源码归档经 codeload 通道下载并解包到仓库内 `references/orca/`（已加入 `.gitignore`），标签 `v1.4.323` 解引用提交 `d0ea8932dcc60124d16507afa9c7b3b31a541d27`，与版本登记一致；GitHub API 复核当日最新稳定发布仍为 v1.4.323。pstack 0.15.51 在 `~/.agents/skills/pstack/` 核验通过，60 技能与 LICENSE 齐全。本地仓库已与 `origin/main` 同步。addyosmani、mattpocock、阿里云手册与 Poteto 快照尚未在本机重建，见[版本登记](research/README.md)。
 
 ## 下一次从哪里开始
 
