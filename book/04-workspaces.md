@@ -8,7 +8,7 @@
 
 **读者问题**　两个 Agent 用不同 worktree 时，哪些改动仍可能影响对方？
 
-**先修**　[第 6 章](02-first-project.md#ch6)，能检查 Git 分支和暂存区　｜　**类型**　原理解释
+**先修**　[第 6 章](02-getting-started.md#ch6)，能检查 Git 分支和暂存区　｜　**类型**　原理解释
 
 ### 12.1　每个 worktree 有自己的检出状态
 

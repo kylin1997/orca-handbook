@@ -2,7 +2,7 @@
 
 **适用版本**　Orca v1.4.323，2026-12-26 核对。[总目录](index.md) · [源码调研](../research/06-bots.md) · [实验步骤](../labs/bots.md)
 
-从同一份[包裹报价练习](../labs/parcel-lab/README.md)出发，先检查日报，再追一次自动化，最后核对两个 Worker 的交付。文中的 CLI 片段用于辨认参数，执行前按[第 4 章](02-first-project.md#ch4)选程序并查同版帮助。自动化运行 ID、编排 Run ID 和 Worker 派发 ID 分别记录。
+从同一份[包裹报价练习](../labs/parcel-lab/README.md)出发，先检查日报，再追一次自动化，最后核对两个 Worker 的交付。文中的 CLI 片段用于辨认参数，执行前按[第 4 章](02-getting-started.md#ch4)选程序并查同版帮助。自动化运行 ID、编排 Run ID 和 Worker 派发 ID 分别记录。
 
 <a id="ch29"></a>
 
@@ -10,7 +10,7 @@
 
 **读者问题**　每天汇总仓库变更、临时查一个缺陷和派人修复代码，分别该用什么？
 
-**先修**　[第 5 章](02-first-project.md#ch5)、[第 16 章](05-orchestration.md#ch16)　｜　**类型**　原理解释
+**先修**　[第 5 章](02-getting-started.md#ch5)、[第 16 章](05-orchestration.md#ch16)　｜　**类型**　原理解释
 
 ### 29.1　Bot 保存长期职责
 
@@ -40,7 +40,7 @@ Bot 可以把代码修改交给独立 Git worktree 中的 Worker。如果采用�
 
 **读者问题**　怎样让 Bot 汇总本机 parcel-lab 的提交，并确认日报引用了正确的仓库？
 
-**先修**　[第 5 章](02-first-project.md#ch5)、[第 6 章](02-first-project.md#ch6)、[第 29 章](#ch29)　｜　**类型**　教程
+**先修**　[第 5 章](02-getting-started.md#ch5)、[第 6 章](02-getting-started.md#ch6)、[第 29 章](#ch29)　｜　**类型**　教程
 
 ### 30.1　选择本机和日报模型
 

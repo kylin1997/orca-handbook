@@ -49,7 +49,7 @@ sequenceDiagram
 
 ## 把观察结果带回工程现场
 
-在原协调会话中查一次任务。以下 Bash 示例假设已从真实回执设置 `TASK_ID` 与 `DISPATCH_ID`。下例以 `orca` 为程序名，运行前按[终端选择规则](../book/02-first-project.md#ch4)替换。Linux 外部终端通常用 `orca-ide`。涉及多个主机时要先确认命令指向拥有 Run 的运行时。
+在原协调会话中查一次任务。以下 Bash 示例假设已从真实回执设置 `TASK_ID` 与 `DISPATCH_ID`。下例以 `orca` 为程序名，运行前按[终端选择规则](../book/02-getting-started.md#ch4)替换。Linux 外部终端通常用 `orca-ide`。涉及多个主机时要先确认命令指向拥有 Run 的运行时。
 
 ```bash
 orca orchestration dispatch-show --task "$TASK_ID" --json

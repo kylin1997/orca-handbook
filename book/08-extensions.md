@@ -8,7 +8,7 @@
 
 **读者问题**　怎样让新会话在指定主机上查到项目已有的工具？
 
-**先修**　[第 5 章](02-first-project.md#ch5)、[第 9 章](03-runtime.md#ch9)、[第 27 章](06-governance.md#ch27)　｜　**类型**　操作指南
+**先修**　[第 5 章](02-getting-started.md#ch5)、[第 9 章](03-architecture.md#ch9)、[第 27 章](06-governance.md#ch27)　｜　**类型**　操作指南
 
 ### 37.1　找到本次会话的 CLI
 
@@ -34,7 +34,7 @@
 
 **读者问题**　仓库放在另一台机器上时，哪台机器负责运行 Agent、保存账号和维持会话？
 
-**先修**　[第 5 章](02-first-project.md#ch5)、[第 8 章](03-runtime.md#ch8)、[第 12 章](04-workspaces.md#ch12)　｜　**类型**　原理解释
+**先修**　[第 5 章](02-getting-started.md#ch5)、[第 8 章](03-architecture.md#ch8)、[第 12 章](04-workspaces.md#ch12)　｜　**类型**　原理解释
 
 ### 38.1　在本机建立对照
 
@@ -60,7 +60,7 @@
 
 **读者问题**　改一行 Worker 启动提示，怎样让维护者复查用户看到的差异？
 
-**先修**　[第 7 章](02-first-project.md#ch7)、[第 19 章](05-orchestration.md#ch19)、[第 37 章](08-extensions.md#ch37)　｜　**类型**　教程
+**先修**　[第 7 章](02-getting-started.md#ch7)、[第 19 章](05-orchestration.md#ch19)、[第 37 章](08-extensions.md#ch37)　｜　**类型**　教程
 
 ### 39.1　在开发工作区运行 Orca
 

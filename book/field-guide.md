@@ -2,7 +2,7 @@
 
 **适用版本**　Orca v1.4.323，2026-12-26 核对。[总目录](index.md)
 
-编排命令省略了 `orca orchestration` 前缀。例如 `check --peek` 的完整写法是 `orca orchestration check --peek`。程序名按[第 4 章](02-first-project.md#ch4)选择。
+编排命令省略了 `orca orchestration` 前缀。例如 `check --peek` 的完整写法是 `orca orchestration check --peek`。程序名按[第 4 章](02-getting-started.md#ch4)选择。
 
 按症状选择条目，先查现场，再按对应章节和实验复核。[实验矩阵](../labs/README.md#实验矩阵)中的桌面和模型场景待实测。已复现的本地包裹报价练习见 [L11](#L11)，模拟终端事件及数据库的专项测试见[验证记录](../research/VERIFICATION.md)。
 
@@ -10,11 +10,11 @@
 
 ## L01　桌面已打开，为什么 CLI 或 Agent 还是连不上？
 
-**行动**　按[第 4 章](02-first-project.md#ch4)选择 CLI，再运行 `status --json`。Linux 外部终端通常用 `orca-ide status --json`。确认桌面与 CLI 版本、目标 Runtime，再从已有仓库建工作区，核对会话目录、Agent 账号和权限。先做一次可回退的改动，审查 Diff 和测试结果后本地提交。
+**行动**　按[第 4 章](02-getting-started.md#ch4)选择 CLI，再运行 `status --json`。Linux 外部终端通常用 `orca-ide status --json`。确认桌面与 CLI 版本、目标 Runtime，再从已有仓库建工作区，核对会话目录、Agent 账号和权限。先做一次可回退的改动，审查 Diff 和测试结果后本地提交。
 
 **证据**　分别保存脱敏的 CLI 回执、会话运行主机与工作区路径、权限提示和提交号。哪一步缺少证据，就沿该环节查连接或启动。实机待验证。[验证步骤](../research/VERIFICATION.md#后续实测)
 
-**章节**　[第 4 章](02-first-project.md#ch4) · [第 5 章](02-first-project.md#ch5) · [第 6 章](02-first-project.md#ch6) · [第 7 章](02-first-project.md#ch7) · [第 8 章](03-runtime.md#ch8) · [第 9 章](03-runtime.md#ch9) · [第 10 章](03-runtime.md#ch10) · [第 27 章](06-governance.md#ch27)
+**章节**　[第 4 章](02-getting-started.md#ch4) · [第 5 章](02-getting-started.md#ch5) · [第 6 章](02-getting-started.md#ch6) · [第 7 章](02-getting-started.md#ch7) · [第 8 章](03-architecture.md#ch8) · [第 9 章](03-architecture.md#ch9) · [第 10 章](03-architecture.md#ch10) · [第 27 章](06-governance.md#ch27)
 
 <a id="L02"></a>
 
@@ -24,7 +24,7 @@
 
 **证据**　以首次满足同一验收标准为终点，记录总耗时、模型用量、人工介入和返工轮次，累计协调与集成等待。对比待实测。[实验矩阵](../labs/README.md#实验矩阵)
 
-**章节**　[第 1 章](01-decisions.md#ch1) · [第 2 章](01-decisions.md#ch2) · [第 3 章](01-decisions.md#ch3) · [第 28 章](06-governance.md#ch28) · [第 41 章](09-delivery.md#ch41)
+**章节**　[第 1 章](01-cognition.md#ch1) · [第 2 章](01-cognition.md#ch2) · [第 3 章](01-cognition.md#ch3) · [第 28 章](06-governance.md#ch28) · [第 41 章](09-practice.md#ch41)
 
 <a id="L03"></a>
 
@@ -94,7 +94,7 @@
 
 **证据**　保留分支测试、合并记录以及首个失败的组合与输入，再在修复后的确切提交复跑。[关键字参数冲突](../labs/parcel-lab/integration-conflict.md)用本地 Git 和 Python 复现。双 Worker 实测和文本冲突对照仍待完成。漏集成一侧的失败已复现，见 [L11](#L11)。[实验矩阵](../labs/README.md#实验矩阵)
 
-**章节**　[第 23 章](05-orchestration.md#ch23) · [第 42 章](09-delivery.md#ch42)
+**章节**　[第 23 章](05-orchestration.md#ch23) · [第 42 章](09-practice.md#ch42)
 
 <a id="L10"></a>
 
@@ -104,7 +104,7 @@
 
 **证据**　对照中断前后的 ID、会话与 Git 状态，标出可恢复的信息和需要重做的步骤。长时间运行待实测。[实验矩阵](../labs/README.md#实验矩阵)
 
-**章节**　[第 11 章](03-runtime.md#ch11) · [第 17 章](05-orchestration.md#ch17) · [第 43 章](09-delivery.md#ch43)
+**章节**　[第 11 章](03-architecture.md#ch11) · [第 17 章](05-orchestration.md#ch17) · [第 43 章](09-practice.md#ch43)
 
 <a id="L11"></a>
 
@@ -122,7 +122,7 @@ python3 -B order.py 10000
 
 **证据**　本地 Git/Python 实测中 A、B 各通过 7 项，仅纳入 A 时完整集失败 5 项，纳入两边后 13 项全过，命令输出 `shipping=0.00 total=100.00`。Orca 双 Worker 派工和报告流程待实测。[练习步骤](../labs/parcel-lab/README.md) · [结果与反例](../research/04-delivery.md#本机复现结果)
 
-**章节**　[第 18 章](05-orchestration.md#ch18) · [第 23 章](05-orchestration.md#ch23) · [第 40 章](09-delivery.md#ch40)
+**章节**　[第 18 章](05-orchestration.md#ch18) · [第 23 章](05-orchestration.md#ch23) · [第 40 章](09-practice.md#ch40)
 
 <a id="L12"></a>
 
@@ -132,7 +132,7 @@ python3 -B order.py 10000
 
 **证据**　把评审、验收、发布和回退记录对应到实际版本。复盘保留发现与恢复的时间、用户影响、改进事项和负责人。这里是演练设计，实际发布与回退待验证。另见[包裹报价的上线判断](../research/04-delivery.md#由谁决定上线)。
 
-**章节**　[第 40 章](09-delivery.md#ch40) · [第 44 章](09-delivery.md#ch44) · [第 45 章](09-delivery.md#ch45)
+**章节**　[第 40 章](09-practice.md#ch40) · [第 44 章](09-practice.md#ch44) · [第 45 章](09-practice.md#ch45)
 
 <a id="L13"></a>
 

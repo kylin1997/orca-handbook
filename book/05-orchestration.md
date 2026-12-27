@@ -2,7 +2,7 @@
 
 **适用版本**　Orca v1.4.323，2026-12-26 核对。[总目录](index.md)
 
-本篇和下一篇用子命令简称。以 `run-show` 为例，完整写法是 `orca orchestration run-show --id <run_id> --json`。将占位符换成实际 Run ID，程序名按[第 4 章](02-first-project.md#ch4)选择。
+本篇和下一篇用子命令简称。以 `run-show` 为例，完整写法是 `orca orchestration run-show --id <run_id> --json`。将占位符换成实际 Run ID，程序名按[第 4 章](02-getting-started.md#ch4)选择。
 
 <a id="ch16"></a>
 
@@ -10,7 +10,7 @@
 
 **读者问题**　两个人各看一个缺陷，什么时候需要一个协调者收报告？
 
-**先修**　[第 3 章](01-decisions.md#ch3)、[第 6 章](02-first-project.md#ch6)、[第 12 章](04-workspaces.md#ch12)　｜　**类型**　原理解释
+**先修**　[第 3 章](01-cognition.md#ch3)、[第 6 章](02-getting-started.md#ch6)、[第 12 章](04-workspaces.md#ch12)　｜　**类型**　原理解释
 
 ### 16.1　独立会话各自交付
 
@@ -36,7 +36,7 @@
 
 **读者问题**　换一个终端查看进度，会把原协调者换掉吗？
 
-**先修**　[第 10 章](03-runtime.md#ch10)、[第 16 章](05-orchestration.md#ch16)　｜　**类型**　技术参考
+**先修**　[第 10 章](03-architecture.md#ch10)、[第 16 章](05-orchestration.md#ch16)　｜　**类型**　技术参考
 
 ### 17.1　查看当前负责人
 
@@ -88,7 +88,7 @@ A 修改 `pricing.py`，B 修改 `display.py`，C 在含两份提交的工作区
 
 **读者问题**　任务已经 `dispatched`，为什么还看不到 Worker 开始改代码？
 
-**先修**　[第 9 章](03-runtime.md#ch9)、[第 17 章](05-orchestration.md#ch17)、[第 18 章](05-orchestration.md#ch18)　｜　**类型**　原理解释
+**先修**　[第 9 章](03-architecture.md#ch9)、[第 17 章](05-orchestration.md#ch17)、[第 18 章](05-orchestration.md#ch18)　｜　**类型**　原理解释
 
 ### 19.1　协调者选定任务和工作区
 
@@ -192,7 +192,7 @@ A 修改 `pricing.py`，B 修改 `display.py`，C 在含两份提交的工作区
 
 **读者问题**　两个 `worker_done` 都报成功，哪份证据说明报价真的修好了？
 
-**先修**　[第 7 章](02-first-project.md#ch7)、[第 19 章](05-orchestration.md#ch19)、[第 20 章](05-orchestration.md#ch20)　｜　**类型**　教程
+**先修**　[第 7 章](02-getting-started.md#ch7)、[第 19 章](05-orchestration.md#ch19)、[第 20 章](05-orchestration.md#ch20)　｜　**类型**　教程
 
 ### 23.1　读懂报告的 outcome
 

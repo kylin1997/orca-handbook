@@ -11,8 +11,8 @@
 | **Run** | 一组由协调者统筹的任务及其收件箱 | 一个 Run 可以包含多次 Worker 派发 | [第 17 章](05-orchestration.md#ch17) |
 | **Coordinator（协调者）** | 选择任务、工作区和派工时机，并接收 Worker 报告的角色 | Runtime 校验并记录操作，通常不替协调者决定派什么 | [第 20 章](05-orchestration.md#ch20) |
 | **Task** | 描述一项交付工作的规格，包含目标、范围、依赖和验收要求 | Task 是工作项，不等于某次执行尝试 | [第 18 章](05-orchestration.md#ch18) |
-| **Worker** | 被派来执行 Task 的 Agent 会话或进程 | Worker 身份、终端会话与工作区是相关但不同的对象 | [第 10 章](03-runtime.md#ch10) |
-| **Runtime** | 接收 CLI 请求、校验并记录编排操作、管理消息与状态的运行时 | Runtime 不替协调者选择下一项任务 | [第 9 章](03-runtime.md#ch9) |
+| **Worker** | 被派来执行 Task 的 Agent 会话或进程 | Worker 身份、终端会话与工作区是相关但不同的对象 | [第 10 章](03-architecture.md#ch10) |
+| **Runtime** | 接收 CLI 请求、校验并记录编排操作、管理消息与状态的运行时 | Runtime 不替协调者选择下一项任务 | [第 9 章](03-architecture.md#ch9) |
 
 ## 派工与依赖
 

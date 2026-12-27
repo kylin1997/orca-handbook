@@ -86,7 +86,7 @@
 
 **读者问题**　允许 Agent 使用仓库后，它在哪台机器、以谁的权限运行？
 
-**先修**　[第 5 章](02-first-project.md#ch5)、[第 14 章](04-workspaces.md#ch14)、[第 22 章](05-orchestration.md#ch22)　｜　**类型**　操作指南
+**先修**　[第 5 章](02-getting-started.md#ch5)、[第 14 章](04-workspaces.md#ch14)、[第 22 章](05-orchestration.md#ch22)　｜　**类型**　操作指南
 
 ### 27.1　先审查仓库会执行什么
 

@@ -48,10 +48,27 @@ Cursor 官方 pstack 仍用于本书的调研、写作与审校。[交付路线]
 
 换机到本机后重建了调研基础。Orca v1.4.323 源码归档经 codeload 通道下载并解包到仓库内 `references/orca/`（已加入 `.gitignore`），标签 `v1.4.323` 解引用提交 `d0ea8932dcc60124d16507afa9c7b3b31a541d27`，与版本登记一致；GitHub API 复核当日最新稳定发布仍为 v1.4.323。pstack 0.15.51 在 `~/.agents/skills/pstack/` 核验通过，60 技能与 LICENSE 齐全。本地仓库已与 `origin/main` 同步。addyosmani、mattpocock、阿里云手册与 Poteto 快照尚未在本机重建，见[版本登记](research/README.md)。
 
+## 样章取证口径调整（2026-12-27）
+
+用户确认不需要用 Orca 实跑示例取证，也不复跑实验，共识性结论直接陈述。第 1 章 1.1–1.3 已扩写为正文，本轮删除耗时与成本的待实测结果表、「拿到数据前不下结论」的实测前置要求，以及双 Worker 派工待实测的附注。修复耗时比较改为直接计算：串行是两项之和，并行取较长一项。实验依据只沿用 labs/ 与 research/ 的既有本地 Git/Python 记录，并保留来源标注。章内事实已对照[交付研究](research/04-delivery.md)、[包裹报价练习](labs/parcel-lab/README.md)与[关键字参数冲突](labs/parcel-lab/integration-conflict.md)核对，未复跑任何实验。
+
+## 第 1 章改为文章体（2026-12-27）
+
+按用户要求去掉文件抬头的「适用版本」行和第 1 章的研究式脚手架（读者问题／先修／类型行、资料／排查与实验尾块），章题不再带「样章」标记，[总目录](book/index.md)条目同步。文体参照阿里云手册第 11 章固定提交 `d7ba32ea` 原文，经 GitHub API contents 接口取得（blob sha `2e963cd7087a5cfb36715210cb8ee53f7d37592d`）：开篇补本章路线句，尾块链接全部融入正文句子，L02/L09/L11 与实验记录保持可达。事实、数字、相对链接和两张 Mermaid 图未改动，未复跑实验。新约定记入[编写规范](EDITORIAL.md#书稿正文的文体)，研究类文档的版本标注不变；第 2、3 章仍是提纲，扩写时沿用。
+
+## 篇文件名与篇名对齐（2026-12-27）
+
+按用户要求核对 `book/` 下 9 个篇文件，文件名改为与篇标题一致：`01-cognition.md`（认知）、`02-getting-started.md`（入门）、`03-architecture.md`（架构）、`09-practice.md`（实践）；工作空间、编排、工程治理、Bots、扩展 5 个文件名原本一致，未改。仓库内全部链接已同步替换，未发现旧文件名残留。顺带修复上一轮改写第 1 章时丢失的 `ch1` 锚点和被转义成 `\<a id="ch2">`、`\<a id="ch3">` 的两个锚点。31 个 Markdown 文件的相对链接与锚点复核 0 处失效。
+
+## 结构评估（2026-12-27）
+
+完成全书结构评估，报告见 [STRUCTURE-REVIEW.md](STRUCTURE-REVIEW.md)。结论：九篇 45 章构成整体，交付主线与调度核心连贯，488 条相对链接 0 失效，无需合并或重新编号的篇。第 8 章重设计（调度与管理多个 Coding Agent）方向成立，八项隔离协同机制均在源码定位；落盘前须修正四处：合同文件职责表述、补 worker_dispatches/worker_terminal_resources 两表、状态机为三套联动（无 claimed 状态）、PR #9925 归上游说明。第 8 章③与第 19 章时序图需划界：8 章拥有规范图与状态机，19 章改证据标注。报告附高/中/低问题清单与 A–J 落盘建议，均待用户确认后执行；本轮未改 book/，未复跑实验。
+
 ## 下一次从哪里开始
 
-1. [第 1 章](book/01-decisions.md#ch1)用包裹报价对照串行和并行方案。沿用[交付研究](research/04-delivery.md)的漏测反例，耗时和成本缺测处留空。
+1. [第 1 章](book/01-cognition.md#ch1) 1.1–1.3 已成文章体，下一步做中文审校；第 2、3 章仍是提纲，扩写时按[编写规范](EDITORIAL.md#书稿正文的文体)去掉脚手架。
 2. [第 19 章](book/05-orchestration.md#ch19)沿[编排调研](research/02-orchestration.md)画出启动时序图。分别找出请求已登记、进程已启动与 Worker 已回报的证据。
-3. [第 40 章](book/09-delivery.md#ch40)选取 [Issue #58027](https://github.com/stablyai/orca/issues/58027) 与 [PR #81407](https://github.com/stablyai/orca/pull/81407)。需求最初希望拒绝重复启动，合入方案为提醒，保留合法的同名并行。先取合入前的工程起点，再设计独立重演，区分上游事实、课堂方案及本地运行记录。第 44、45 章沿用该案例。尚未发布或回退任何真实服务。
+3. [第 40 章](book/09-practice.md#ch40)选取 [Issue #58027](https://github.com/stablyai/orca/issues/58027) 与 [PR #81407](https://github.com/stablyai/orca/pull/81407)。需求最初希望拒绝重复启动，合入方案为提醒，保留合法的同名并行。先取合入前的工程起点，再设计独立重演，区分上游事实、课堂方案及本地运行记录。第 44、45 章沿用该案例。尚未发布或回退任何真实服务。
+4. [结构评估](STRUCTURE-REVIEW.md)的 A–J 落盘建议（含第 8 章重写与第 19 章划界）待用户确认后另行执行。
 
 正式写作先核对最新稳定版，按[写法研究](research/05-handbook.md)分清教程和参考页。真实桌面验证缺口见[验证记录](research/VERIFICATION.md)。

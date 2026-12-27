@@ -29,7 +29,7 @@ git --no-optional-locks status --short
 2. 点一次 **Run now**，保存运行 ID。保持主机唤醒并等到下一次定时调度，分别核对手动和定时记录。手动请求绕过预检，定时记录应为 `skipped_precheck`。若完全没有记录，先核对主机、开关与时间。
 3. 将同一条规则的预检改为 `exit 0`，等下一次定时运行。通过预检只说明允许继续，仍要核对实际回复。结束后暂停规则，确认没有下一轮执行。
 
-在规则所在主机按[第 4 章](../book/02-first-project.md#ch4)选择 CLI。将 `<automationId>` 替换成规则 ID，执行 `orca automations runs --id <automationId> --json`。保存每次的计划时间、触发方式、状态和脱敏错误。原理见[定时预检](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/docs/site/content/docs/cli/automations.mdx#L46)。
+在规则所在主机按[第 4 章](../book/02-getting-started.md#ch4)选择 CLI。将 `<automationId>` 替换成规则 ID，执行 `orca automations runs --id <automationId> --json`。保存每次的计划时间、触发方式、状态和脱敏错误。原理见[定时预检](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/docs/site/content/docs/cli/automations.mdx#L46)。
 
 ## C　Bot 回复了，代码交付了吗
 
