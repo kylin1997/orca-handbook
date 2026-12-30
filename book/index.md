@@ -10,7 +10,7 @@
 
 ## 第一篇　认知
 
-读者要决定手上的任务是否值得拆开。
+读者先建立 Orca 的心智模型——它是什么、核心概念与整体架构，再决定手上的任务是否值得拆开。
 
 1. [为什么需要多个 Coding Agent](01-cognition.md#ch1)
 2. [哪些任务交给单个 Agent 更合适](01-cognition.md#ch2)
@@ -27,9 +27,9 @@
 
 ## 第三篇　架构
 
-沿一次用户操作追踪进程边界、调用和状态。
+沿调度核心与一次请求路径，理解数据流、状态机、所有权、故障域与可恢复状态。
 
-8. [桌面应用的进程、界面与通信边界](03-architecture.md#ch8)
+8. [技术架构深潜：数据流、状态机、所有权与故障域](03-architecture.md#ch8)
 9. [CLI 请求怎样到达 Runtime](03-architecture.md#ch9)
 10. [终端、结构化会话与 Agent 身份](03-architecture.md#ch10)
 11. [退出和重启后，哪些状态还能恢复](03-architecture.md#ch11)
@@ -50,7 +50,7 @@
 16. [选择协作方式，比较独立会话、单向交接和受监管任务](05-orchestration.md#ch16)
 17. [Coordinator 如何绑定 Run，谁能接管](05-orchestration.md#ch17)
 18. [从需求写出 Task 规格，约定修改范围和验收证据](05-orchestration.md#ch18)
-19. [Orca 是如何调度一个 Worker 的（样章）](05-orchestration.md#ch19)
+19. [Orca 是如何调度一个 Worker 的](05-orchestration.md#ch19)
 20. [依赖图与就绪任务，谁决定下一次派工](05-orchestration.md#ch20)
 21. [进度、提问、回复和收件箱的消费规则](05-orchestration.md#ch21)
 22. [决策门、权限请求和人工介入](05-orchestration.md#ch22)
@@ -63,7 +63,7 @@
 24. [从任务、派发、消息和提交还原执行过程](06-governance.md#ch24)
 25. [超时、失联、重试和熔断](06-governance.md#ch25)
 26. [停止、释放、保留与清理的区别](06-governance.md#ch26)
-27. [仓库信任、Agent 权限和凭据边界](06-governance.md#ch27)
+27. [治理与安全：信任、权限、隐私、备份与审计](06-governance.md#ch27)
 28. [量化交付时间、模型用量、人工介入和返工](06-governance.md#ch28)
 
 ## 第七篇　Orca Bots 与自动化研发
@@ -91,7 +91,7 @@
 
 每个案例保留需求、原始现场、改动、证据与复盘。真实项目注明出处，教学案例注明构造条件。
 
-40. [使用 Orca 并行完成一个真实开发需求（样章）](09-practice.md#ch40)
+40. [使用 Orca 并行完成一个真实开发需求](09-practice.md#ch40)
 41. [让两个 Agent 独立实现同一需求，比较结果并择一交付](09-practice.md#ch41)
 42. [多个分支单独通过，合并后失败，如何定位责任改动](09-practice.md#ch42)
 43. [交接一项跨会话的长期任务，恢复现场并决定是否继续](09-practice.md#ch43)

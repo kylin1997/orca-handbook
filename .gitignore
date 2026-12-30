@@ -11,3 +11,5 @@ node_modules/
 .agents/pstack-LICENSE
 .openidea
 references/
+.workbuddy
+.screenshots

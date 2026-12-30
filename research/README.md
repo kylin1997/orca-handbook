@@ -20,7 +20,7 @@
 | 资料 | 使用版本和精确来源 | 本地路径 |
 | --- | --- | --- |
 | Orca | [v1.4.323 发行说明](https://github.com/stablyai/orca/releases/tag/v1.4.323)，[`d0ea8932dcc60124d16507afa9c7b3b31a541d27`](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/package.json#L3) | `references/orca/` |
-| Cursor 官方 pstack | [plugin.json 0.15.51](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/plugin.json)，`3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` | `~/.agents/skills/pstack/`（用户级） |
+| Cursor 官方 pstack | 官方源[plugin.json 0.15.51](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/plugin.json)（`3f7f415a493a0d5d42c8a178469f0146e8e7f6a1`，截至 2026-12-29 无变化）；实际安装取自镜像 [backnotprop/pstack](https://github.com/backnotprop/pstack) [`d15665c4`](https://github.com/backnotprop/pstack/commit/d15665c4fc8429eb8d2a365e9f669aad5217ec65)（2026-12-28），该镜像在官方文件上加入跨宿主模型映射等自有改写，见其 [MIRROR.md](https://github.com/backnotprop/pstack/blob/main/MIRROR.md) | `~/.agents/skills/`（用户级，平铺） |
 | Addy Osmani agent-skills | [发布版 0.6.21](https://github.com/addyosmani/agent-skills/releases/tag/0.6.21)，[`702dac3bb2282d8c88c003acb15070e21331cd08`](https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08) | 待重建 |
 | Matt Pocock skills | [最新发布 v1.3.2](https://github.com/mattpocock/skills/releases/tag/v1.3.2)，实际读取更新的默认分支[`688f28b1fffc493a91d0d92f4a41ec1a8a853194`](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/package.json)，清单仍为 1.3.2 | 待重建 |
 | 阿里云 AI Agent Handbook | [V1.0.0 发布页](https://github.com/aliyun/ai-agent-handbook/releases/tag/V1.0.0)，正文和问题库取更新的[`d7ba32eaa08dd084920e7c14bc7b1394a6288b18`](https://github.com/aliyun/ai-agent-handbook/blob/d7ba32eaa08dd084920e7c14bc7b1394a6288b18/README.md) | 待重建 |
@@ -48,7 +48,7 @@ GitHub 于 2026-12-25 17:04 UTC 发布 v1.4.323。核对时[默认分支快照](
 
 以下安装与发现记录来自原工作机：安装范围为手册项目的 `.agents/skills/`。从官方 pstack 0.15.51 拷贝了 60 个技能目录，`diff -qr` 比对一致。Codex CLI 0.172.0-alpha.2 在该仓库执行 app-server 的 `skills/list`，60 个均已发现且启用，错误列表为空。宿主发现文件不代表 Cursor 的专用模型、命令或钩子已在 Codex 验证。
 
-2026-12-27 换机后核验：pstack 0.15.51 安装于用户级 `~/.agents/skills/pstack/`（含 LICENSE），60 个技能目录齐全，poteto-mode、how、why、technical-writing、unslop、interrogate 逐一确认在位。项目内 `.agents/skills/` 未另行安装；Codex CLI 的技能发现未在本机重跑。当前会话直接读取技能说明，并按说明开展调查。
+2026-12-27 换机后核验、2026-12-29 更新：pstack 0.15.51 平铺安装于用户级 `~/.agents/skills/`，本次更新自镜像 `d15665c4`（2026-12-28）同步，60 个技能目录与上游 `diff` 一致，`pstack-LICENSE` 在位，poteto-mode、how、why、technical-writing、unslop、interrogate 逐一确认在位。较上次安装（镜像 `6bece8d5`，2026-12-16）实际变更为 poteto-mode 与 setup-pstack 两个 `SKILL.md`，新增 Cursor 之外宿主的模型映射说明（Claude Code 的 model/effort 分离、Hermes Agent 子代理映射）。该目录同时装有其他来源的技能，本次仅覆盖 pstack 的 60 个目录。项目内 `.agents/skills/` 未另行安装；Codex CLI 的技能发现未在本机重跑。当前会话直接读取技能说明，并按说明开展调查。
 
 - `poteto-mode` 的 investigation 工作流用于限定问题、选证据和记录差异。`how` 用于只读调用链调查，发布版另行核对。
 - `why` 查阅设计 PR、问题记录和合入提交。`technical-writing` 与 `unslop` 用于安排文档用途和中文审读。

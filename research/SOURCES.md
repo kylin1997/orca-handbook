@@ -30,6 +30,8 @@
 | 如何查看邮件又避免消费它？ | 默认 `check` 会处理返回的一批消息。仅观察时使用 `--peek`，回查已处理邮件使用 `inbox` | [命令与消息语义](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/cli/specs/orchestration.ts#L70) |
 | 超时是否能直接重启？ | 单凭超时无法证明进程已退出。先看 Worker 状态、历史派发与原请求回执，区分重放请求和新一次尝试 | [恢复指南](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/cli/skills/guides/orchestration/references/recovery-and-cleanup.md) |
 | 工作区配置从哪里读？ | 本地 Git 工作区的启动脚本和默认标签读取新工作区的配置。共享目录规则与复制规则读取主检出目录 | [配置来源表](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/docs/site/content/docs/model/orca-yaml.mdx#L61) |
+| Orca 的整体架构有官方说明吗？ | 贡献者文档给出进程拓扑图、进程职责表与一次调用的端到端走查：runtime 拥有一台机器上的项目、工作区、终端与 Agent，应答同一套 RPC；桌面与 orcad 都宿主 runtime，CLI、手机和其他电脑是客户端 | [官方架构文档](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/docs/ARCHITECTURE.md) |
+| 四类标识与三套状态落在哪些表？ | runs、tasks、dispatch_contexts、mutation_receipts 分别保存 Run、Task、Dispatch、Request（主键 caller_fingerprint＋request_id）；一次尝试另在 worker_dispatches（九值状态）与 worker_terminal_resources 各一行；TaskStatus 六值、DispatchStatus 五值、WorkerDispatchState 九值；嵌套深度默认上限 4 | [核心建表 SQL](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/orchestration/db/schema/create-core-tables-sql.ts#L107) · [任务图建表 SQL](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/orchestration/db/schema/create-graph-tables-sql.ts#L152) · [嵌套深度默认值](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/shared/orchestration/workers/nested-worker-depth.ts#L9) |
 
 ## 源码复查路线
 

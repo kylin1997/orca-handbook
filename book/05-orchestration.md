@@ -84,29 +84,67 @@ A 修改 `pricing.py`，B 修改 `display.py`，C 在含两份提交的工作区
 
 <a id="ch19"></a>
 
-## 第 19 章　Orca 是如何调度一个 Worker 的（样章）
+## 第 19 章　Orca 是如何调度一个 Worker 的
 
-**读者问题**　任务已经 `dispatched`，为什么还看不到 Worker 开始改代码？
+协调者刚发出一次 `worker-start`，任务状态已经变成 `dispatched`，侧栏却还没有出现 Worker 会话。这一刻要拆成三件事分别判断：请求有没有登记，进程有没有启动，Worker 有没有回报。本章沿一次本机派发依次追这三段，每段给出可复查的证据。同一派发路径的规范图与三套状态机的说明见[第 8 章](03-architecture.md#ch8)；下面的图与规范图同一路径，只多标注证据位置和异常分支。
 
-**先修**　[第 9 章](03-architecture.md#ch9)、[第 17 章](05-orchestration.md#ch17)、[第 18 章](05-orchestration.md#ch18)　｜　**类型**　原理解释
+```mermaid
+sequenceDiagram
+    participant C as 协调 Agent
+    participant L as Orca CLI
+    participant R as Runtime RPC
+    participant D as SQLite
+    participant W as Worker 会话
+    C->>L: worker-start，指定任务和执行位置
+    L->>R: orchestration.workerStart
+    R->>R: 核对调用身份与 Run 绑定
+    R->>D: 创建派发，认领 Task 为 dispatched
+    Note over R,D: local-worker-start.ts 第 106 行
+    R->>W: 安排执行位置，准备工作区
+    Note over R,W: 同文件第 151 行起
+    R-->>L: 启动回执 starting 或 start_unknown
+    Note over L: 未达就绪条件时 CLI 以非零码退出
+    alt 启动尚未确认
+        L->>R: 按回执 next 查原请求
+        Note over L,R: request-show 确认后用 --retry-request 取回
+    end
+    W->>R: worker_done，附 Task 与 Dispatch 标识
+    R->>D: 报告、结算与重放回执一并提交
+    Note over R,D: send-point-to-point.ts 第 219 行
+    R-->>C: 唤醒 Run，通知收件方
+```
+
+图 19-1　本机派发的证据链，标注认领、执行位置安排、就绪结算与报告提交的可复查位置。
 
 ### 19.1　协调者选定任务和工作区
 
-沿本机首次派发路径追踪 `worker-start`，找到 CLI 把 Task ID 与工作区选择交给 Runtime 的位置。
+派工的决定由协调者做出。协调者不是独立进程，而是担任协调角色的 Agent 会话。它按[协调循环](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/cli/skills/guides/orchestration/references/coordinator-loop.md)读取 Run 中 ready 的任务集合，决定下一项派什么、放在哪个工作区执行，并发数也一并确定。Run 保存这组任务和协调者的收件箱，Runtime 校验请求、记录派发、管理消息。自动放置、自动重试和代码集成跟踪留在编排边界之外，这一划分来自引入该模型时的上游说明，见 [PR #9925](https://github.com/stablyai/orca/pull/9925)。ready 集合怎样形成、谁决定下一次派工，见[第 20 章](05-orchestration.md#ch20)。
+
+决定之后，协调者运行 `orca orchestration worker-start`，指定任务和执行位置。CLI 的[启动处理器](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/cli/orchestration/workers/worker-launch-handler.ts#L97-L125)把命令转成 RPC 请求 `orchestration.workerStart`。Runtime 先在[准入层](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/rpc/methods/orchestration/runs/run-scope.ts)核对调用身份、已绑定协调者与目标 Run 是否一致，不一致时拒绝这次写请求。通过准入后，[startWorker](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/rpc/methods/orchestration/worker/worker-start-method.ts#L66) 准备好请求内容，再按执行位置分流：本机进入 `startLocalWorker`，远程转发与复用已有终端走另外的分支。
 
 ### 19.2　Runtime 先认领，再启动
 
-在本地启动实现中定位写入 Dispatch 和准备工作区的两处调用，解释为什么可以先查到派发记录。
+本机路径上，认领发生在准备工作区之前。[本地启动实现](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/rpc/methods/orchestration/worker/start/local-worker-start.ts#L106-L151)第 106 行先创建派发，把 Task 认领为 `dispatched` 并保存启动状态；第 151 行才进入执行位置安排，准备工作区、交付任务说明。「任务已派发，侧栏还没有会话」因此不是异常，而是这两步之间的正常窗口：派发记录先落库，工作区准备在后。
+
+派发记录由[派发写入](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/orchestration/db/worker-dispatch/worker-dispatch-start.ts)落库：`tasks` 表保存工作项，`dispatch_contexts` 表保存同一任务的各次尝试，两表见[建表 SQL](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/orchestration/db/schema/create-graph-tables-sql.ts#L152)。失败后重试仍能对准原任务，靠的就是这层分离。
+
+认领之后，先用任务 ID 查最近一次派发：
+
+```bash
+orca orchestration dispatch-show --task "$TASK_ID" --json
+```
+
+从回执记下 Dispatch ID，后续对这次执行的查询都对准它。四个标识各管一件事：Run ID 定目标组，Task ID 定工作项，Dispatch ID 定一次尝试，Request ID 定一次写请求，用途与易犯的错见[编排调研](../research/02-orchestration.md#先分清四个标识)。
 
 ### 19.3　从回执追到完成报告
 
-区分 `starting`、`start_unknown` 与 Worker 回报的结果。启动尚未确认时，按回执中的 `next` 查原尝试。
+启动回执可能仍待确认。回执为 `starting` 时，运行时仍在继续交付；无法证实 Agent 已经接单的路径，运行时保留 `start_unknown`，判断依据是[就绪结算](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/rpc/methods/orchestration/worker/start/readiness/worker-start-readiness-settlement.ts#L40)。CLI 对未达到就绪条件的回执可能以非零码退出，见[启动处理器](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/cli/orchestration/workers/worker-launch-handler.ts#L107-L125)。
 
-**图表、练习与验收**　补全协调者、CLI、Runtime、数据库、Worker 的时序图。给认领、启动回执、完成报告及异常分支各标一项可复查证据。
+这时最忌机械重跑。一次非零退出可能对应一个尚未完成的请求，原样再发等于把同一件工作派两遍。先按回执中的 `next` 找到原请求：`request-show` 返回 `completed`，说明这次写请求已经落地，应使用 `--retry-request` 取回结果；`absent` 也不能证明没有执行过，回执可能已被清理，规则见[恢复指南](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/cli/skills/guides/orchestration/references/recovery-and-cleanup.md)。只有确认原尝试失败且原因已修正，才用原 Task 加 `--retry-of` 重试；进程消失后的完整恢复顺序见[编排调研](../research/02-orchestration.md#进程消失后的恢复顺序)。任务一直停在 `ready` 或受阻时，排查入口见 [L05](field-guide.md#L05)。
 
-**资料**　[本机派发顺序](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/rpc/methods/orchestration/worker/start/local-worker-start.ts) · [调用链与状态](../research/01-architecture.md)
+Worker 完成后发 `worker_done`，附 Task 和 Dispatch 标识。Runtime 对照发送者、Task 和 Dispatch 三者，再结算任务，这条边界由[身份竞态](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts#L166)的回归用例守住：授权之外的报告即使先到，也不能提前释放依赖任务，验收任务 C 必须等 A、B 的报告真正落地。报告、结算与重放回执在同一事务提交，随后唤醒 Run，见[点对点发信](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/rpc/methods/orchestration/messaging/send-point-to-point.ts#L219)。提交过程中发生回滚时保住外层事务，这一行为也有[专项用例](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/orchestration/db/messages/message-batch-atomicity.test.ts#L85)。
 
-**排查与实验**　[L05 任务一直 ready 或一直受阻，协调者下一步查什么？](field-guide.md#L05) · [L08 并发开大后，为什么验收更慢、用量更高？](field-guide.md#L08)
+把这条链收拢：`dispatched` 只证明请求已登记，`starting` 与 `start_unknown` 区分启动是否被证实，`worker_done` 之后报告、结算和重放回执一起落地。侧栏有没有会话，只是工作区准备这一段的可见信号，替代不了请求登记与完成报告两段的证据。三段证据里缺哪段，就先补哪段，再决定重试、等待还是停止；并发开大之后的等待与用量权衡见 [L08](field-guide.md#L08)。
 
 <a id="ch20"></a>
 

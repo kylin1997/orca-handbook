@@ -6,27 +6,104 @@
 
 ## 第 40 章　使用 Orca 并行完成一个真实开发需求
 
-**读者问题**　同一仓库已经有活跃的同名 Worker，再启动一个时，协调者应该看到什么？
-
-**先修**　[第 18 章](05-orchestration.md#ch18)、[第 19 章](05-orchestration.md#ch19)、[第 23 章](05-orchestration.md#ch23)、[第 39 章](08-extensions.md#ch39)　｜　**类型**　教程
+一个 Worker 还在启动中，协调者又用相同的名称启动了第二个，仓库里出现了两个同名的工作区。[Issue #58027](https://github.com/stablyai/orca/issues/58027) 报告了这件事，作者希望直接拒绝重复启动；合入的 [PR #81407](https://github.com/stablyai/orca/pull/81407) 选择了另一条路：允许启动，同时向协调者发一条重名警告。本章用这条公开线索重演一个真实需求的完整过程：先从讨论确定预期，再在独立副本里把修复拆成实现与回归测试两项并行任务，收集两份报告并集成，最后在集成提交上验证同名启动的回执。两位 Worker 的分工是课堂设计，公开记录只能证明上游的讨论和改动；真实 Orca 桌面与双 Worker 派工尚未实测，验证步骤按这一口径标注。
 
 ### 40.1　从公开讨论确定预期
 
-Issue #58027 希望拒绝重复启动。对照 PR #81407，找出需要保留同名并行的情形，再为“允许启动并提醒协调者”写验收条件。
+先看上游发生了什么。Issue #58027 的作者观察到，启动过程中再次使用相同名称会出现第二个工作区，于是希望拒绝重复启动。PR #81407 没有采纳拒绝，而是让第二次启动照常进行，并在回执里指出先前的同名派发。该修复已包含在手册基线 v1.4.323 中，实现见[同名匹配和警告](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/orchestration/db/worker-dispatch/same-name-worker-start.ts)。
+
+不能见同名就拒绝。同名的两次派发不一定是同一件工作：协调者可能刻意并行两个同名尝试，也可能在重放一次尚未完成的请求。名称是给人看的标签，不是请求的身份；重放由 Request ID 的重试语义承担，见[第 19 章](05-orchestration.md#ch19)。把「见同名就拒绝」写成规则，会拦下合法的并行；把「同名要提醒」写成规则，两个目标都保得住。这是从 PR 的取舍反推的编者判断，理由落在验收条件里。
+
+按[第 18 章](05-orchestration.md#ch18)的方法先问一个问题：同名是否一定表示重复工作？回答「否」之后，把「允许启动并提醒协调者」写成四条验收条件，先于实现落进测试。
+
+1. 第一次派发处于 `starting`、`ready` 或 `start_unknown` 时，同名启动不被拒绝，并新建工作区。
+2. 回执携带重名警告，警告含第一次派发的 Dispatch ID、其状态、相同名称和新工作区。
+3. 第一次派发已结束后，同名启动不再发警告。
+4. 异名启动从不发这条警告。
+
+前两条对应 Issue 要求的可见提醒，后两条划出警告的边界。合入实现的实际行为与这四条一致：查询只读取未完成的派发，注释写明只看 live worker，认定的活跃状态恰好是 `starting`、`ready`、`start_unknown` 三个。
 
 ### 40.2　从修复前的提交开始课堂复演
 
-在独立副本里分派实现和回归测试，各自约定文件和验收输入。两位 Worker 的分工属于教学设计，上游事实以 Issue、PR 和代码为据。
+复演从 PR #81407 合入之前的提交开始：把该提交固定为起点，复制成独立副本，不在公开仓库上做实验；本地构建与测试入口沿[第 39 章](08-extensions.md#ch39)的流程。
+
+在独立副本里派两项并行任务。Worker A 实现同名检测与警告，可改文件限定在派发数据库的查询与格式化模块；Worker B 写回归测试，可改文件限定在测试目录，用例与 40.1 的四条验收条件一一对应。A、B 从同一基准提交各建一个 worktree，分别回报 Task ID、Dispatch ID、提交与测试输出，收集报告与集成的做法见[第 23 章](05-orchestration.md#ch23)。
+
+两张任务卡沿用[交付研究](../research/04-delivery.md#先定义用户收到的结果)的规格样式。
+
+| 任务 | 工作区与可改文件 | 交付证据 |
+| --- | --- | --- |
+| A 实现 | 从合入前起点新建，限派发数据库的查询与格式化模块 | 同名且活跃一组发出警告，其余三组不发；提交号与测试输出 |
+| B 回归测试 | 同一起点另建，限测试目录 | 四组用例对齐 40.1 的验收条件，实现合入前用例失败是预期产出；提交号与测试输出 |
+
+协调者的派工指令按[交付研究](../research/04-delivery.md)的口径写成待实机验证的模板。
+
+```text
+在独立副本的 Orca 仓库重演同名启动修复。
+固定起点为 PR #81407 合入前的提交，先记录基准提交号。
+按 A、B 两张任务卡创建任务：A 限派发数据库模块，B 限测试目录。
+A、B 各自从基准提交建一个 worktree，只在自己的分支本地提交。
+分别回报 Task ID、Dispatch ID、工作区、提交与测试输出。
+两份报告到齐后核对实际改动，在新的集成分支纳入两份提交并运行全部测试。
+```
+
+分支按下面的结构组织。A、B 分支只放各自的提交，集成分支只做纳入与验收，不夹带新改动。
+
+```mermaid
+flowchart TD
+    S["PR #81407 合入前起点（独立副本）"] --> A["A 分支：同名检测与警告"]
+    S --> B["B 分支：四组回归用例"]
+    A --> I["集成分支：纳入两份提交，运行全部测试"]
+    B --> I
+    I --> C["候选提交"]
+```
+
+图 40-1　复演的分支结构。集成分支只由协调者写入。
+
+两份报告到齐后先核对再集成。沿[第 23 章](05-orchestration.md#ch23)的做法，把每份报告的提交号、测试输出与实际 Diff 一一对上，超出任务卡范围的改动退回修改；随后在集成分支按序纳入两份提交，运行 Orca 全部测试并带上 B 的四组用例。全部通过后记下候选提交号，40.3 的行为验证就在这个提交上做。
+
+两项任务的边界属于教学设计，公开记录只能证明 Issue、PR 和最终代码；上游实际如何分工开发，不以本节为准。
 
 ### 40.3　在集成提交验证启动回执
 
-在同一本地 Runtime 和仓库下，用两个新 Task 分别创建新 worktree，显式传入相同的 `--name`。第二次启动时，确认首次派发处于 `starting`、`ready` 或 `start_unknown`。核对警告中的首次派发 ID 和新工作区。复用已有终端无法验证这条创建路径。
+把 A、B 的提交合入集成分支后，在同一本地 Runtime 和同一仓库下做行为验证。用两个新 Task 分别创建新 worktree，显式传入相同的 `--name`。
 
-**图表、练习与验收**　画出两次派发的时序。在同名和异名两组输入上复演，核对两次启动均成功，只有符合条件的同名组收到重名警告。
+```mermaid
+sequenceDiagram
+    participant C as 协调者
+    participant R as Runtime
+    participant D as worker_dispatches 表
+    C->>R: 第一次 worker-start，--name 相同名称
+    R->>D: 创建派发 D1，状态 starting
+    C->>R: 第二次 worker-start，同名
+    R->>D: 创建派发 D2
+    R->>D: 查询更早的同名活跃派发
+    D-->>R: 命中 D1，状态 starting
+    R-->>C: 回执成功，附重名警告
+    Note over R,C: 警告含 D1 的 ID、状态、名称与新工作区
+```
 
-**资料**　[Issue #58027](https://github.com/stablyai/orca/issues/58027) · [PR #81407](https://github.com/stablyai/orca/pull/81407) · [同名匹配和警告](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/main/runtime/orchestration/db/worker-dispatch/same-name-worker-start.ts)
+图 40-2　同名两次派发的验证时序。此图为课堂设计，真实双 Worker 派工待实测。
 
-**排查与实验**　[L11 Worker 都报告完成，包裹报价为什么还是算错？](field-guide.md#L11) · [L12 候选版本通过测试，发现线上异常时如何回退和复盘？](field-guide.md#L12)
+第二次启动应当成功。查询认定的活跃状态是 `starting`、`ready` 和 `start_unknown`，并且只比较更早的派发，不会匹配自己。回执中的警告引用第一次派发的 Dispatch ID 与当时状态，并给出新工作区；同版源码的警告原文以 `Dispatch … was also started with --name …` 开头，结尾提醒「If both do the same work, stop one」。新工作区的目录按同名规则自动加序号，这条上游行为记录在[编排调研](../research/02-orchestration.md#三次修复揭示的故障)。
+
+验证用的命令按[架构调研](../research/01-architecture.md)的占位符约定给出。`worker-start` 的完整参数以同版[Worker 命令规格](https://github.com/stablyai/orca/blob/d0ea8932dcc60124d16507afa9c7b3b31a541d27/src/cli/specs/orchestration-worker-specs.ts#L57)为准，这里只示意两次同名启动的结构。
+
+```bash
+# 第一次派发：新任务、新工作区，显式命名
+orca orchestration worker-start --task "$TASK_1" --name "$WORKER_NAME"
+# 第二次派发：另一个新任务，同名
+orca orchestration worker-start --task "$TASK_2" --name "$WORKER_NAME"
+# 核对警告引用的第一次派发与第二次派发的新工作区
+orca orchestration dispatch-show --task "$TASK_1" --json
+orca orchestration worker-show --dispatch "$DISPATCH_2" --json
+```
+
+占位符从真实回执取值，命令名按[第 4 章](02-getting-started.md#ch4)的终端规则替换。给第一次派发安排一件短时间内不会完成的任务，保证第二次启动落在它仍活跃的窗口内。核对三处：第二次回执照常成功并带警告，`dispatch-show` 查到的第一次派发状态与警告里的状态一致，新工作区目录带序号。
+
+在同一仓库再补两组边界输入：换一个名称启动，回执不应带这条警告；等第一次派发结束后再用同名启动，也不应触发。复用已有终端无法验证同名检测路径，因为警告只覆盖新建工作区的启动，源码还注明建在其他服务器的派发不在查询之列。
+
+本章的案例到此停在候选版本。允许启动并提醒协调者的取舍、四条验收条件和回归用例，原样带进[第 44 章](09-practice.md#ch44)的发布与回退演练，以及[第 45 章](09-practice.md#ch45)的复盘。候选版本通过测试、线上发现异常时的完整回退路线见 [L12](field-guide.md#L12)；报告完成不等于交付正确的教训见 [L11](field-guide.md#L11)。发布与回退尚未在真实环境执行，记录口径沿[交付研究](../research/04-delivery.md#由谁决定上线)。
 
 <a id="ch41"></a>
 

@@ -2,7 +2,7 @@
 
 ## pstack 的用途
 
-用户指定使用 Cursor 官方 pstack 调研、写作和去 AI 味。当前安装版本为 0.15.51，2026-12-26 核对。[上游说明](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/README.md) · [安装与实际使用范围](research/README.md)
+用户指定使用 Cursor 官方 pstack 调研、写作和去 AI 味。当前安装版本为 0.15.51（镜像 backnotprop/pstack `d15665c4`，2026-12-29 更新核对）。[上游说明](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/README.md) · [安装与实际使用范围](research/README.md)
 
 | 工作 | 技能或工作流 | 在本书中的用法 |
 | --- | --- | --- |
